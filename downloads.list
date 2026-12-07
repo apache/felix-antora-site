@@ -48,7 +48,7 @@ Dependency Manager (source of all the bundles above)|dependencymanager-parent|1.
 Deployment Admin|org.apache.felix.deploymentadmin|0.9.10|||changelog.txt
 Event Admin|org.apache.felix.eventadmin|1.6.4
 Feature|org.apache.felix.feature|1.0.2
-File Install|org.apache.felix.fileinstall|3.6.4|||doc/changelog.txt
+File Install|org.apache.felix.fileinstall|3.7.6|||doc/changelog.txt
 Framework|org.apache.felix.framework|8.0.0|||framework/doc/changelog.txt
 Framework Security|org.apache.felix.framework.security|2.8.3|||framework.security/doc/changelog.txt
 Gogo Runtime|org.apache.felix.gogo.runtime|1.2.0|project||doc/changelog.txt

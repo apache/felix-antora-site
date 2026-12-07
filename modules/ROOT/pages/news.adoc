@@ -1,6 +1,14 @@
 = News
 
 ## 2026
+* Apache Felix File Install 3.7.6 (December 7th, 2026)
+** https://issues.apache.org/jira/browse/FELIX-6515 File install race condition leads to empty config files
+** https://issues.apache.org/jira/browse/FELIX-6812 FileInstall re-creates deleted ConfigAdmin configurations when processing stale CM_UPDATED events
+** https://issues.apache.org/jira/browse/FELIX-6855 Prevent duplicate *.cfg files in subdirectories from corrupting live OSGi configurations
+** https://issues.apache.org/jira/browse/FELIX-6794 Fileinstall hangs (endless loop) when java.io.tempdir is not writable
+** https://issues.apache.org/jira/browse/FELIX-6687 Fileinstall does not handle bracket syntax available in config admin
+** https://issues.apache.org/jira/browse/FELIX-6875 Modules not built by CI fail to build or test on JDK 21 and 25
+** *Behavior change:* File Install now embeds Felix Utils 1.11.8. Typed list and array values in `.cfg` files, such as `key = I( "1", "2" )`, are now delivered to Configuration Admin with their declared types instead of as plain strings.
 * Apache Felix Dependency Manager 5.0.2 (November 30th, 2026)
 ** https://issues.apache.org/jira/browse/FELIX-6874 Dependency Manager: intermittent NPE in ServiceRegistryCacheManager when bundles are started concurrently
 ** https://issues.apache.org/jira/browse/FELIX-6880 DM filter index sorts the shared objectClass array of a service registration in place
