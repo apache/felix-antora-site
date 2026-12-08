@@ -74,9 +74,29 @@ The framework bundle therefore declares `Require-Capability: osgi.ee ... JavaSE 
 
 === Other changes
 
-* `sun.misc.Unsafe` is still used in one place, to obtain a trusted `MethodHandles.Lookup` for taking over the JVM-wide `java.net.URL` stream handler factory.
-It is guarded and falls back to `AccessibleObject.setAccessible`, so it degrades to a warning on recent JDKs.
+* In 8.0.0, `sun.misc.Unsafe` is still used to obtain a trusted `MethodHandles.Lookup` for taking over the JVM-wide `java.net.URL` stream handler factory, which produces a warning on recent JDKs.
+Framework 8.1.0 removes that, see <<_framework_8_1_0,below>>.
 * `FilterImpl.WrapperCapability`: `Filter.matches(Map)` no longer throws `UnsupportedOperationException` for a non-empty map.
+
+== Framework 8.1.0
+
+Framework 8.1.0 (link:{felix-jira}FELIX-6759[FELIX-6759]) no longer takes over the JVM URL stream and content handler factories by clearing private static fields of `java.net.URL`.
+It registers them through https://github.com/eclipse-osgi-technology/plurl[plurl], which multiplexes the factories of several frameworks in one JVM and is what Equinox uses.
+Starting the framework therefore no longer triggers the `sun.misc.Unsafe` warning that recent JDKs print.
+The plurl sources are included in the framework bundle, in a private package, until plurl has a release of its own.
+
+One reflective call still needs `java.base/java.net` to be open to the framework.
+It is only reached when a bundle registers a `URLStreamHandlerService`.
+`org.apache.felix.main` declares the packages in its `Add-opens` manifest header, so `java -jar bin/felix.jar` and the distribution need no change.
+If you embed the framework and put it on the class path, the manifest header has no effect and you pass the flags yourself:
+
+----
+--add-opens java.base/java.net=ALL-UNNAMED
+--add-opens java.base/jdk.internal.loader=ALL-UNNAMED
+----
+
+The second flag is only needed for framework extension bundles.
+Without them the framework falls back to the `sun.misc.Unsafe` based access, so the warning comes back for those cases, and it stops working once a JDK removes `Unsafe`.
 
 == Related releases
 

@@ -19,7 +19,7 @@
 framework:
   - title: Framework
     artifactId: org.apache.felix.main.distribution
-    version: 8.0.0
+    version: 8.1.0
     changelog: felix-dev/blob/master/framework/doc/changelog.txt
 
   - title: Framework 7.x (Java 8, security layer)
@@ -150,7 +150,7 @@ subprojects:
 
   - title: Framework
     artifactId: org.apache.felix.framework
-    version: 8.0.0
+    version: 8.1.0
     source_classifier: source-release
     changelog: felix-dev/blob/master/framework/doc/changelog.txt
 
@@ -312,7 +312,7 @@ subprojects:
 
   - title: Main
     artifactId: org.apache.felix.main
-    version: 8.0.0
+    version: 8.1.0
     source_classifier: project
     changelog: felix-dev/blob/master/main/doc/changelog.txt
 
