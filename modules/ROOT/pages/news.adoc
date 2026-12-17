@@ -1,6 +1,11 @@
 = News
 
 ## 2026
+* Apache Felix Http Base 6.0.6, Http Jetty 5.2.8, Http Jetty12 2.0.12 (EE11), Http Jetty12 1.2.12 (EE10) (December 17th, 2026)
+** https://issues.apache.org/jira/browse/FELIX-6899 Jetty stops serving requests too early when the framework starts to shut down
+** https://issues.apache.org/jira/browse/FELIX-6900 Exceptions thrown after the response was committed are swallowed by the dispatcher
+** https://issues.apache.org/jira/browse/FELIX-6897 Update to Jetty 12.1.16 (Http Jetty12)
+** https://issues.apache.org/jira/browse/FELIX-6878 Update to Jetty 12.1.15 (Http Jetty12)
 * Apache Felix Framework 8.1.0, Main 8.1.0 (December 11th, 2026)
 ** https://issues.apache.org/jira/browse/FELIX-6759 Java 24 restriction for sun.misc.Unsafe. The framework now registers its URL handlers through plurl instead of clearing private fields of `java.net.URL`, so starting it no longer produces the `sun.misc.Unsafe` warning. See xref:subprojects/apache-felix-framework/apache-felix-framework-8-upgrade-guide.adoc#_framework_8_1_0[Framework 8.1.0] for the `--add-opens` flags that embedders have to pass.
 ** https://issues.apache.org/jira/browse/FELIX-6562 Fail to start on Locale with non-Arabic numerals
